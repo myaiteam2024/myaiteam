@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { QNA_URL } from "@/lib/site";
+import { ReadinessCheck } from "@/components/ReadinessCheck";
 
 type AssessmentContextValue = {
   open: boolean;
@@ -72,24 +72,24 @@ export function AssessmentProvider({ children }: { children: React.ReactNode }) 
       {children}
       {open ? (
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-[#0a0a0a]/70 p-3 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[70] flex items-stretch justify-center bg-[#0a0a0a]/70 p-0 sm:items-center sm:p-6"
           onClick={closeAssessment}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="flex h-[min(92vh,820px)] w-full max-w-3xl flex-col overflow-hidden border border-line bg-white"
+            className="flex h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-white sm:h-[min(92vh,820px)] sm:border sm:border-line"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">
               <div>
                 <h2 id={titleId} className="text-base font-semibold text-ink">
-                  AI Needs Assessment
+                  7-question check
                 </h2>
-                <p className="mt-1 text-sm text-body">
-                  Seven questions. If the assessment does not load here, open it
-                  in a new tab.
+                <p className="mt-1 hidden text-sm text-body sm:block">
+                  Seven questions about the workflow that is taking the week.
+                  Answers stay in this browser until you send them.
                 </p>
               </div>
               <button
@@ -101,23 +101,7 @@ export function AssessmentProvider({ children }: { children: React.ReactNode }) 
                 Close
               </button>
             </div>
-            <iframe
-              title="AI Needs Assessment from MyAI Team"
-              src={QNA_URL}
-              className="min-h-0 w-full flex-1 border-0 bg-white"
-            />
-            <div className="border-t border-line px-4 py-3 text-sm text-body sm:px-5">
-              Prefer a full page?{" "}
-              <a
-                href={QNA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-cyan underline-offset-2 hover:underline"
-              >
-                Open the assessment directly
-              </a>
-              .
-            </div>
+            <ReadinessCheck onClose={closeAssessment} />
           </div>
         </div>
       ) : null}
