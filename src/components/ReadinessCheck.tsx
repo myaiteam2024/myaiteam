@@ -305,7 +305,7 @@ export function ReadinessCheck({
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
-              className="min-h-10 pl-12 text-sm font-semibold text-ink underline-offset-2 hover:underline sm:min-h-0 sm:pl-0"
+              className="min-h-10 text-sm font-semibold text-ink underline-offset-2 hover:underline sm:min-h-0"
               onClick={goBack}
             >
               Back

@@ -29,6 +29,7 @@ function readPrefill(params: URLSearchParams): Fields {
   let focus = "";
   if (sectorLower.includes("boutique law")) focus = "Boutique law";
   else if (sectorLower.includes("public")) focus = "Other/public sector";
+  else if (sectorLower.includes("operations")) focus = "Operations & reporting";
   else if (workflow?.toLowerCase().includes("invoice") || sectorLower.includes("account")) {
     focus = "Accounting/bookkeeping";
   } else if (sector) {
@@ -162,6 +163,7 @@ export function ContactForm() {
             <option value="">Select one</option>
             <option value="Accounting/bookkeeping">Accounting/bookkeeping</option>
             <option value="Boutique law">Boutique law</option>
+            <option value="Operations & reporting">Operations & reporting</option>
             <option value="Other/public sector">Other/public sector</option>
           </select>
           {errors.focus ? <p className="mt-1 text-sm text-red-700">{errors.focus}</p> : null}
