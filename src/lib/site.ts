@@ -2,7 +2,6 @@ export const SITE_URL = "https://myai.team";
 export const SITE_NAME = "MyAI Team";
 export const CONTACT_EMAIL = "info@myai.team";
 export const ABN = "22 358 833 169";
-export const QNA_URL = "https://qna.myai.team";
 
 export const BOOK_CALL_HREF = "/contact?intent=call";
 
@@ -124,5 +123,45 @@ export function estimateContactHref(input: {
     hours: String(input.hours),
   });
   if (input.sector) params.set("sector", input.sector);
+  return `/contact?${params.toString()}`;
+}
+
+export type CheckAnswers = {
+  sector: string;
+  bottleneck: string;
+  people: string;
+  hours: string;
+  exceptions: string;
+  tools: string[];
+  outcome: string;
+};
+
+export function sectorPageHref(sector: string) {
+  if (sector === "Accounting or bookkeeping") return "/accounting";
+  if (sector === "Boutique law firm") return "/legal";
+  if (sector === "Operations & reporting") return "/operations";
+  if (sector === "Public sector agency") return "/public-sector";
+  return "/services";
+}
+
+export function sectorPageLabel(sector: string) {
+  if (sector === "Accounting or bookkeeping") return "See accounting solutions →";
+  if (sector === "Boutique law firm") return "See legal solutions →";
+  if (sector === "Operations & reporting") return "See operations solutions →";
+  if (sector === "Public sector agency") return "See public sector solutions →";
+  return "See services →";
+}
+
+export function checkContactHref(answers: CheckAnswers) {
+  const params = new URLSearchParams({
+    intent: "check",
+    sector: answers.sector,
+    bottleneck: answers.bottleneck,
+    people: answers.people,
+    hours: answers.hours,
+    exceptions: answers.exceptions,
+    tools: answers.tools.join(", "),
+    outcome: answers.outcome,
+  });
   return `/contact?${params.toString()}`;
 }

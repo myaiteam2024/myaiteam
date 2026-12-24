@@ -1,12 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AssessmentButton } from "@/components/AssessmentProvider";
 import { ContactForm } from "@/components/ContactForm";
-import { QNA_URL } from "@/lib/site";
+import { ReadinessCheck } from "@/components/ReadinessCheck";
 
 export function ContactHub() {
+  const searchParams = useSearchParams();
+  const intent = searchParams.get("intent");
   const [tab, setTab] = useState<"call" | "check">("call");
+  const [prevIntent, setPrevIntent] = useState(intent);
+
+  if (intent !== prevIntent) {
+    setPrevIntent(intent);
+    if (intent) setTab("call");
+  }
 
   return (
     <div>
@@ -34,28 +43,15 @@ export function ContactHub() {
       {tab === "call" ? (
         <ContactForm />
       ) : (
-        <div className="card overflow-hidden">
+        <div className="card flex min-h-[36rem] flex-col overflow-hidden">
           <div className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-body">
-              If the assessment does not load here, open it in a new tab.
+              Answer seven questions in the browser. Nothing is sent until you
+              choose to book a call.
             </p>
-            <div className="flex gap-2">
-              <AssessmentButton className="btn btn-outline">Open as modal</AssessmentButton>
-              <a
-                href={QNA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ink"
-              >
-                Open directly
-              </a>
-            </div>
+            <AssessmentButton className="btn btn-outline">Open as modal</AssessmentButton>
           </div>
-          <iframe
-            title="AI Needs Assessment from MyAI Team"
-            src={QNA_URL}
-            className="h-[720px] w-full border-0 bg-white"
-          />
+          <ReadinessCheck />
         </div>
       )}
     </div>

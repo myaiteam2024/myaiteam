@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useMemo, useState, useSyncExternalStore } from "react";
+import { FormEvent, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 type Fields = {
@@ -13,36 +14,22 @@ type Fields = {
 
 type Errors = Partial<Record<keyof Fields, string>>;
 
-const EMPTY_FIELDS: Fields = {
-  name: "",
-  email: "",
-  company: "",
-  focus: "",
-  workflow: "",
-};
-
-let cachedSearch = "";
-let cachedPrefill: Fields = EMPTY_FIELDS;
-
-function subscribe() {
-  return () => {};
-}
-
-function readPrefill(): Fields {
-  const search = window.location.search;
-  if (search === cachedSearch) return cachedPrefill;
-
-  const params = new URLSearchParams(search);
+function readPrefill(params: URLSearchParams): Fields {
   const intent = params.get("intent");
   const workflow = params.get("workflow");
   const people = params.get("people");
   const hours = params.get("hours");
   const sector = params.get("sector");
+  const bottleneck = params.get("bottleneck");
+  const exceptions = params.get("exceptions");
+  const tools = params.get("tools");
+  const outcome = params.get("outcome");
 
   const sectorLower = sector?.toLowerCase() ?? "";
   let focus = "";
   if (sectorLower.includes("boutique law")) focus = "Boutique law";
   else if (sectorLower.includes("public")) focus = "Other/public sector";
+  else if (sectorLower.includes("operations")) focus = "Operations & reporting";
   else if (workflow?.toLowerCase().includes("invoice") || sectorLower.includes("account")) {
     focus = "Accounting/bookkeeping";
   } else if (sector) {
@@ -52,30 +39,35 @@ function readPrefill(): Fields {
   const parts: string[] = [];
   if (intent === "call") parts.push("I would like to book a 15-minute call.");
   if (intent === "estimate") parts.push("I would like to send this hours estimate and book a call.");
-  if (workflow) parts.push(`Workflow: ${workflow}`);
-  if (people) parts.push(`Team members doing it: ${people}`);
-  if (hours) parts.push(`Hours per person per week: ${hours}`);
-  if (people && hours) {
-    const weekly = Number(people) * Number(hours);
-    if (Number.isFinite(weekly)) {
-      parts.push(`Weekly team hours on this task: ${weekly}`);
+  if (intent === "check") {
+    parts.push("I completed the 7-question check and would like to book a call.");
+    if (sector) parts.push(`Sector: ${sector}`);
+    if (bottleneck) parts.push(`Main manual bottleneck: ${bottleneck}`);
+    if (people) parts.push(`Team members touching this workflow: ${people}`);
+    if (hours) parts.push(`Rough team hours per week: ${hours}`);
+    if (exceptions) parts.push(`Exceptions and judgement calls: ${exceptions}`);
+    if (tools) parts.push(`Tools: ${tools}`);
+    if (outcome) parts.push(`Priority outcome: ${outcome}`);
+  } else {
+    if (workflow) parts.push(`Workflow: ${workflow}`);
+    if (people) parts.push(`Team members doing it: ${people}`);
+    if (hours) parts.push(`Hours per person per week: ${hours}`);
+    if (people && hours) {
+      const weekly = Number(people) * Number(hours);
+      if (Number.isFinite(weekly)) {
+        parts.push(`Weekly team hours on this task: ${weekly}`);
+      }
     }
+    if (sector) parts.push(`Sector: ${sector}`);
   }
-  if (sector) parts.push(`Sector: ${sector}`);
 
-  cachedSearch = search;
-  cachedPrefill = {
+  return {
     name: "",
     email: "",
     company: "",
     focus,
     workflow: parts.join("\n"),
   };
-  return cachedPrefill;
-}
-
-function emptyFields(): Fields {
-  return EMPTY_FIELDS;
 }
 
 function validate(fields: Fields): Errors {
@@ -97,7 +89,11 @@ function validate(fields: Fields): Errors {
 }
 
 export function ContactForm() {
-  const prefill = useSyncExternalStore(subscribe, readPrefill, emptyFields);
+  const searchParams = useSearchParams();
+  const prefill = useMemo(
+    () => readPrefill(new URLSearchParams(searchParams.toString())),
+    [searchParams],
+  );
   const [fields, setFields] = useState<Fields | null>(null);
   const current = fields ?? prefill;
   const [errors, setErrors] = useState<Errors>({});
@@ -167,6 +163,7 @@ export function ContactForm() {
             <option value="">Select one</option>
             <option value="Accounting/bookkeeping">Accounting/bookkeeping</option>
             <option value="Boutique law">Boutique law</option>
+            <option value="Operations & reporting">Operations & reporting</option>
             <option value="Other/public sector">Other/public sector</option>
           </select>
           {errors.focus ? <p className="mt-1 text-sm text-red-700">{errors.focus}</p> : null}
@@ -178,7 +175,7 @@ export function ContactForm() {
           </label>
           <textarea
             id="workflow"
-            rows={6}
+            rows={10}
             value={current.workflow}
             onChange={(event) => update("workflow", event.target.value)}
             className="field"

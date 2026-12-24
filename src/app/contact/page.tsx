@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ContactHub } from "@/components/ContactHub";
 import { pageMetadata } from "@/lib/seo";
 import { ABN, CONTACT_EMAIL, DATA_HANDLING_PLACEHOLDER } from "@/lib/site";
@@ -28,7 +29,9 @@ export default function ContactPage() {
 
       <section className="border-t border-line py-16">
         <div className="container-site grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <ContactHub />
+          <Suspense fallback={<div className="card p-6 text-sm text-body">Loading contact options…</div>}>
+            <ContactHub />
+          </Suspense>
           <aside className="space-y-5">
             <div className="card p-6">
               <h2 className="text-xl font-semibold text-ink">MyAI Team</h2>
