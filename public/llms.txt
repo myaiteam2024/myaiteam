@@ -1,0 +1,27 @@
+# MyAI Team
+
+> Melbourne AI and automation consultancy for mid-sized Australian businesses. Solutions are organised by sector, starting with accounting and bookkeeping.
+
+MyAI Team, led by Peter Stefanidis, audits workflows, builds automation around the tools a team already uses, and measures the hours saved. The homepage stays broad. Sector detail lives in separate solution pages.
+
+Contact: info@myai.team
+ABN: 22 358 833 169
+Location: Melbourne, Victoria, Australia
+
+## Pages
+
+- [Home](https://myai.team/): Broad positioning, sector compartments, hours estimate, offers, and contact.
+- [Accounting](https://myai.team/accounting): Victorian accounting and bookkeeping practices, including invoice entry and document chasing around existing tools such as Xero.
+- [Legal](https://myai.team/legal): Boutique law firms. Standard document assembly, compliance checks, and partner sign-off.
+- [Operations](https://myai.team/operations): Mid-sized operations and reporting, including scheduled extracts, spreadsheet handoffs, and inbox triage.
+- [Public sector](https://myai.team/public-sector): Available on request for Victorian agencies. Not a cold-outreach target.
+- [Services](https://myai.team/services): Workflow Audit, Standard Automation or Custom Agent, and Care plans.
+- [Contact](https://myai.team/contact): Book a call, send a workflow summary, or take the 7-question check.
+
+## Offers
+
+- Workflow Audit: map bottlenecks, rank quick wins, and receive a scoped plan. The report is yours to keep.
+- Build: Standard Automation for one defined repetitive workflow, or a Custom Agent for high-volume or judgement-heavy workflows with human approval.
+- Care and ongoing support: monitoring, tuning, and updates after go-live.
+
+Scope is confirmed in writing after a call.
